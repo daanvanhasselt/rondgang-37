@@ -33,6 +33,7 @@ footer{bottom:var(--bottom);flex-direction:column;left:50%;transform:translateX(
 .brand{font-size:26px;gap:10px;padding:0 20px 0 15px;height:50px;pointer-events:none}
 .brand svg{height:24px;width:24px;stroke-width:2}
 .tools button{width:40px;height:40px;border-radius:40px}
+#costButton{font-size:18px;font-weight:500;color:#465e56}
 .tools button svg,#begin svg{width:24px;height:24px;transform:scale(.87)}
 .tools button[aria-expanded=true],button:hover{background:#234d4112}
 nav button{padding:0 20px 0 13px;border-radius:30px;height:44px;min-width:122px}
@@ -79,11 +80,11 @@ nav{gap:2px}
 .legend kbd,#paintToggle kbd{font-size:12px;background:#efece4;color:#36453f;padding:3px 6px;border-radius:6px;box-shadow:0 1px 0 #23322940;border:1px solid #253a301a}
 body:has(.panel:not([hidden])) :is(#begin,#toast){visibility:hidden}
 @media(max-height:620px){body:has(.panel:not([hidden])) header{visibility:hidden}}
-@media(max-width:1110px){
+@media(max-width:1150px){
  .dock nav button{min-width:0;padding-inline:10px;gap:6px}
  .legend{gap:10px;padding-left:10px;margin-left:8px}
 }
-@media(max-width:980px),(pointer:coarse){.legend{display:none}}
+@media(max-width:1020px),(pointer:coarse){.legend{display:none}}
 @media(max-width:720px){
  .dock nav button{padding-inline:7px;gap:5px;font-size:13px;height:40px}
  .dock nav b{width:20px;height:20px;font-size:11px}
@@ -98,7 +99,10 @@ body:has(.panel:not([hidden])) :is(#begin,#toast){visibility:hidden}
 @media(max-width:450px){
  nav button[aria-pressed=false] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
-@media(max-width:385px){
+@media(min-width:451px) and (max-width:510px){
+ .dock nav button[aria-pressed=false] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:420px){
  .dock:has(#paintToggle:not([hidden])) nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:360px){nav button{padding:0 5px;font-size:12px}.tools button{width:30px}}
@@ -265,8 +269,6 @@ body:has(#paint[open]) :is(#dot,#begin,#toast){visibility:hidden}
 #print #planNotes [data-item]{pointer-events:all}
 #planScale{position:absolute;bottom:28px;left:var(--space);height:18px;line-height:1;color:#536761;font-size:12px;border:solid currentColor;border-width:0 1px 2px;text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px white}
 /* Renovation estimate */
-#costButton{padding:0 18px;gap:9px;height:50px}
-#costButton:hover{background:white}
 #cost{border:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;background:#f8f8f4;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden;--rule:#dfe3dd;--dim:#51645b}
 #cost[open]{display:flex;flex-direction:column}
 #cost .photoHead{background:#fffffc;border-bottom:1px solid var(--rule)}
@@ -366,7 +368,6 @@ body:has(#paint[open]) :is(#dot,#begin,#toast){visibility:hidden}
  #cost .costOptions .amount:not(.rate){width:105px}
 }
 @media(max-width:680px){
- #costButton{height:46px;font-size:14px;padding:0 12px;gap:6px}
  .costStats{grid-template-columns:1fr 1fr;gap:10px 0}
  .costStats>div:nth-child(odd){border:none}
  .costStats span{font-size:12px}
@@ -380,9 +381,6 @@ body:has(#paint[open]) :is(#dot,#begin,#toast){visibility:hidden}
  .costScroll{scroll-padding-top:140px}
 }
 @media(max-width:535px){
- header .brand{display:none}
- header .views{margin:auto}
- .views :is(#planButton,#photos,#costButton){padding:0 11px}
  #cost tr td[data-label]:nth-child(n){display:grid;text-align:left;gap:1px;grid-template-columns:minmax(0,1fr)}
  #cost tr td .amount:not(.rate){width:100%}
  #cost tr td[class=own]{justify-content:start}
@@ -391,7 +389,6 @@ body:has(#paint[open]) :is(#dot,#begin,#toast){visibility:hidden}
  .costOptions{width:100%;justify-content:space-between;flex-wrap:wrap;gap:5px}
 }
 @media(max-width:375px){
- header .views svg{display:none}
  #cost .photoTools button{width:31px}
  .costOptions label{flex-direction:column;align-items:start}
  .costGroup summary{padding:12px 8px}
@@ -406,7 +403,6 @@ body:has(#paint[open]) :is(#dot,#begin,#toast){visibility:hidden}
 <header class="float">
   <div class="brand"><svg viewBox="0 0 32 32"><path d="M3 14V3h11v8h15v18H3V20m12 9V18h14"/></svg>37 m²</div>
   <div class="views">
-    <button id="costButton" class="bar" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Kosten</button>
     <button id="planButton" class="bar" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 11h7V3m0 8h3m4 0h4m-8 10v-6"/></svg>Plattegrond</button>
     <button id="photos" class="bar" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 4-4 3 3 6-7 6 7"/></svg>Foto’s</button>
   </div>
@@ -453,6 +449,7 @@ body:has(#paint[open]) :is(#dot,#begin,#toast){visibility:hidden}
   </div>
   <button id="paintToggle" aria-label="Verfmodus" aria-keyshortcuts="V" aria-pressed="false" title="Verfmodus aan of uit (V)" hidden><kbd>V</kbd><span>Verfmodus</span></button>
   <div class="tools">
+    <button id="costButton" aria-label="Verbouwingskosten" title="Verbouwingskosten" aria-haspopup="dialog">€</button>
     <button data-panel="settings" title="Lagen en beeld" aria-label="Lagen en beeld"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button>
     <button id="picture" title="Foto bewaren (P)" aria-label="Foto bewaren"><svg viewBox="0 0 24 24"><path d="M8 6l2-3h4l2 3h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2z"/><circle cx="12" cy="13" r="4"/></svg></button>
     <button id="full" title="Volledig scherm (⌘ F)" aria-label="Volledig scherm"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
