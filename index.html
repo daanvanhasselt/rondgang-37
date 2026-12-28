@@ -41,13 +41,12 @@ b{font-size:13px;font-weight:600;display:grid;place-items:center;width:25px;heig
 [aria-pressed=true] b{background:#ffffff25;border-color:transparent}
 #begin,#toast,#paintHint{color:white;background:#1a221fc9;border-radius:24px;padding:9px 16px;font-size:14px;box-shadow:0 3px 18px #23190921;pointer-events:auto}
 #paintHint{position:fixed;left:var(--space);top:var(--top);pointer-events:none}
-#settings,#help{max-height:calc(100dvh - var(--bottom) - 80px);overflow:auto}
 #begin:hover{background:#19221f}
 #toast{position:fixed;bottom:calc(var(--bottom) + 72px);left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
 
 #dot{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1px #0007,inset 0 0 0 1px #0007;border-radius:50%;width:11px;height:11px;pointer-events:none}
 #dot.active{border-color:#5bf0b7}
-.panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 66px);padding:20px 22px 14px;width:min(315px,92vw);max-height:calc(100dvh - var(--bottom) - 90px);overflow:auto;border-radius:19px;z-index:3}
+.panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 66px);padding:20px 22px 14px;width:min(315px,92vw);max-height:calc(100dvh - var(--bottom) - 80px);overflow:auto;border-radius:19px;z-index:12}
 h2{font-size:23px;margin:0 0 9px}
 label+h2{margin-top:16px;border-top:1px solid #0002;padding-top:18px}
 label,p{display:flex;align-items:center;gap:10px;height:39px;margin:0}
@@ -77,6 +76,7 @@ nav{gap:2px}
 .legend span{font-size:13px;font-weight:500;gap:6px;white-space:nowrap}
 .legend kbd{font-size:12px;background:#efece4;color:#36453f;padding:3px 6px;border-radius:6px;box-shadow:0 1px 0 #23322940;border:1px solid #253a301a}
 body:has(.panel:not([hidden])) :is(#begin,#toast){visibility:hidden}
+@media(max-height:620px){body:has(.panel:not([hidden])) header{visibility:hidden}}
 @media(max-width:980px),(pointer:coarse){.legend{display:none}}
 @media(max-width:620px){
  .dock{padding:4px}
