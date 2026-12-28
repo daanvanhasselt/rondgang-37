@@ -124,8 +124,8 @@ body:not(.ready) .brand{visibility:hidden}
 #album:not(.all) #strip button[aria-current=true]{outline:2px solid #fff;outline-offset:1px}
 #album:not(.all) #strip button:hover{opacity:1}
 .all :is(#photoFrame,.photoLabel,#saveStill){display:none}
-.all #strip{width:min(1450px,100%);box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px 18px;align-content:start;padding-top:16px}
-.all #strip button{width:100%;overflow:hidden}
+.all #strip{width:min(1450px,100%);box-sizing:border-box;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px 18px;align-content:start;padding-top:16px}
+.all #strip button{width:100%;min-width:0;align-self:start}
 .all #strip span{display:block;font:19px Georgia,serif;letter-spacing:-.025em;padding:9px 0;white-space:normal}
 @media(max-width:680px){
  #photos{height:46px;font-size:14px}
